@@ -202,8 +202,15 @@ object PdfGenerator {
         val boxCenterX = boxLeft + (boxWidth / 2f)
         canvas.drawText(monthStr, boxCenterX, yPos + 25f, paintBoxText)
         canvas.drawText("${employee.payYear}", boxCenterX, yPos + 40f, paintBoxText.apply { textSize = 12f; typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD) })
-        canvas.drawText("Issued 24 Oct", boxCenterX, yPos + 55f, paintBoxSub)
-        canvas.drawText("2026", boxCenterX, yPos + 65f, paintBoxSub)
+        
+        val currentDate = java.util.Date()
+        val dayMonthFormat = java.text.SimpleDateFormat("dd MMM", java.util.Locale.getDefault())
+        val yearFormat = java.text.SimpleDateFormat("yyyy", java.util.Locale.getDefault())
+        val dayMonthStr = dayMonthFormat.format(currentDate)
+        val yearStr = yearFormat.format(currentDate)
+        
+        canvas.drawText("Issued $dayMonthStr", boxCenterX, yPos + 55f, paintBoxSub)
+        canvas.drawText(yearStr, boxCenterX, yPos + 65f, paintBoxSub)
 
         // Company Details (Center Column)
         canvas.drawText(company.name, textStartX, yPos + 25f, paintTitle)

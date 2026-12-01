@@ -36,8 +36,8 @@ fun HistoryScreen(
     var searchQuery by remember { mutableStateOf("") }
     
     // Additional filters matching the web mockup
-    var filterMonth by remember { mutableStateOf(9) } // 9 represents October (0-indexed)
-    var filterYear by remember { mutableStateOf("2026") }
+    var filterMonth by remember { mutableStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.MONTH)) } 
+    var filterYear by remember { mutableStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.YEAR).toString()) }
     
     var showMonthDropdown by remember { mutableStateOf(false) }
     val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")

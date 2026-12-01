@@ -40,8 +40,8 @@ fun EmployeeModal(
     var ifsc by remember { mutableStateOf(employee?.ifsc ?: "") }
     var store by remember { mutableStateOf(employee?.store ?: "") }
     
-    var payMonth by remember { mutableStateOf(employee?.payMonth?.toString() ?: "9") }
-    var payYear by remember { mutableStateOf(employee?.payYear?.toString() ?: "2026") }
+    var payMonth by remember { mutableStateOf(employee?.payMonth?.toString() ?: java.util.Calendar.getInstance().get(java.util.Calendar.MONTH).toString()) }
+    var payYear by remember { mutableStateOf(employee?.payYear?.toString() ?: java.util.Calendar.getInstance().get(java.util.Calendar.YEAR).toString()) }
     var customDaysInMonth by remember { mutableStateOf(employee?.customDaysInMonth?.toString() ?: "31") }
     var paidDays by remember { mutableStateOf(employee?.paidDays?.toString() ?: "30") }
     var lwp by remember { mutableStateOf(employee?.lwp?.toString() ?: "0") }
@@ -79,26 +79,22 @@ fun EmployeeModal(
     val computedNet = computedGross - computedDed
 
     if (showDatePicker) {
-        val datePickerState = rememberDatePickerState()
-        DatePickerDialog(
+        AppCompactDatePickerDialog(
+            title = "Select Date of Joining",
             onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    showDatePicker = false
-                    val dateMillis = datePickerState.selectedDateMillis
-                    if (dateMillis != null) {
-                        val format = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-                        doj = format.format(Date(dateMillis))
+            onDateSelected = { dateStr ->
+                try {
+                    val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)
+                    if (parsed != null) {
+                        doj = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(parsed)
+                    } else {
+                        doj = dateStr
                     }
-                }) { Text("OK", color = LedgerDark) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("Cancel", color = InkSoft) }
-            },
-            colors = DatePickerDefaults.colors(containerColor = Color.White)
-        ) {
-            DatePicker(state = datePickerState, colors = DatePickerDefaults.colors(containerColor = Color.White))
-        }
+                } catch (_: Exception) {
+                    doj = dateStr
+                }
+            }
+        )
     }
 
     Dialog(

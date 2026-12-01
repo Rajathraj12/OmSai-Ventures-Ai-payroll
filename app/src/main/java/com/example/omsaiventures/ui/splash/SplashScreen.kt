@@ -1,8 +1,9 @@
-﻿package com.example.omsaiventures.ui.splash
+package com.example.omsaiventures.ui.splash
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -99,14 +100,18 @@ fun SplashScreen(onFinished: () -> Unit) {
                 Box(modifier = Modifier.size(110.dp)
                     .scale(logoScale.value)
                     .alpha(logoAlpha.value)
-                    .background(Brush.radialGradient(colors = listOf(Color(0xFF1E3452), Color(0xFF0F2438))), CircleShape)
-                    .clip(CircleShape),
+                    .clip(CircleShape)
+                    .background(Color.White)
+                    .border(3.dp, Brush.linearGradient(listOf(Color(0xFFC9962E), Color(0xFFE8B84B))), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.logo),
                         contentDescription = "OmSai Ventures Logo",
-                        modifier = Modifier.size(76.dp).padding(4.dp),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(CircleShape)
+                            .padding(10.dp),
                         contentScale = ContentScale.Fit
                     )
                 }
@@ -144,9 +149,6 @@ fun SplashScreen(onFinished: () -> Unit) {
             }
         }
 
-        Box(modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 40.dp).alpha(taglineAlpha.value)) {
-            Text(text = "Secured  \u00B7  Intelligent  \u00B7  Enterprise", fontSize = 11.sp,
-                color = Color(0xFF4A6080), letterSpacing = 1.5.sp, fontWeight = FontWeight.Medium)
-        }
+
     }
 }

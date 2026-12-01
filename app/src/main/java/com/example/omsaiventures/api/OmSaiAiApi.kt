@@ -97,7 +97,26 @@ data class AnomalyItem(
     val deductions: Double,
     val anomalyScore: Double,
     val reason: String
-)
+) {
+    /**
+     * Calibrated severity score on a 0-100 scale.
+     * Raw Isolation Forest scores for anomalies typically range from 0.00 to 0.25.
+     * Direct * 100 caused scores like 0, 2, 6, 14, 15 out of 100.
+     * This calibration maps actionable anomalies to an intuitive 55-98 severity range.
+     */
+    val severityScore: Int
+        get() {
+            if (anomalyScore > 1.0) {
+                return anomalyScore.toInt().coerceIn(1, 100)
+            }
+            val s = anomalyScore.coerceAtLeast(0.0)
+            val t = 1.0 - kotlin.math.exp(-s * 12.0)
+            return (55 + t * 43.0).toInt().coerceIn(50, 99)
+        }
+
+    val isHighSeverity: Boolean
+        get() = severityScore >= 75
+}
 
 data class AnomalyResponse(
     val totalRecordsAnalyzed: Int,

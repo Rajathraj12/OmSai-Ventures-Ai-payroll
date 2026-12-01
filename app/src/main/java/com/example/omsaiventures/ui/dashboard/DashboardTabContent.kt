@@ -621,7 +621,7 @@ fun MethodologyAssumptionsDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Methodology & Assumptions",
-                            fontSize = 15.sp,
+                            fontSize = 16.sp,
                             fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
                             fontWeight = FontWeight.ExtraBold,
                             color = LedgerDark
@@ -717,7 +717,7 @@ fun MethodologyAssumptionsDialog(
                                 color = LedgerDark,
                                 fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
                                 lineHeight = 16.sp,
-                                fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.Normal
+                                fontWeight = if (isHighlighted) FontWeight.ExtraBold else FontWeight.Normal
                             )
                         }
                     }
@@ -1341,7 +1341,7 @@ fun AnomalySection(anomalies: List<AnomalyItem>) {
         }
         
         anomalies.forEach { anomaly ->
-            val isHighSeverity = anomaly.anomalyScore > 0.1
+            val isHighSeverity = anomaly.isHighSeverity
             val iconTint = if (isHighSeverity) ErrorText else Brass
             val iconBg = if (isHighSeverity) ErrorBg else Stamp.copy(alpha = 0.1f)
             
@@ -1459,7 +1459,7 @@ fun AnomalySection(anomalies: List<AnomalyItem>) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("Severity Score:", fontSize = 12.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, color = InkSoft)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("${(anomaly.anomalyScore * 100).toInt()}/100", fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = iconTint)
+                            Text("${anomaly.severityScore}/100", fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = iconTint)
                         }
                         
                         Row(
@@ -1709,7 +1709,7 @@ fun AnomalyModelExplanationDialog(
 
                 if (anomalies.isNotEmpty()) {
                     anomalies.forEachIndexed { idx, anomaly ->
-                        val isHighSeverity = anomaly.anomalyScore > 0.1
+                        val isHighSeverity = anomaly.isHighSeverity
                         val cardBorder = if (isHighSeverity) ErrorText.copy(alpha = 0.3f) else Brass.copy(alpha = 0.3f)
                         val cardBg = if (isHighSeverity) ErrorBg.copy(alpha = 0.5f) else PaperDim
                         val scoreColor = if (isHighSeverity) ErrorText else Brass
@@ -1741,7 +1741,7 @@ fun AnomalyModelExplanationDialog(
                                         shape = RoundedCornerShape(6.dp)
                                     ) {
                                         Text(
-                                            text = "Severity ${(anomaly.anomalyScore * 100).toInt()}/100",
+                                            text = "Severity ${anomaly.severityScore}/100",
                                             color = scoreColor,
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
@@ -1851,7 +1851,7 @@ fun AnomalyInvestigationDialog(
     onDismiss: () -> Unit,
     onOpenModelArchitecture: () -> Unit
 ) {
-    val isHighSeverity = anomaly.anomalyScore > 0.1
+    val isHighSeverity = anomaly.isHighSeverity
     val severityColor = if (isHighSeverity) ErrorText else Brass
     val severityBg = if (isHighSeverity) ErrorBg else Stamp.copy(alpha = 0.12f)
     val reasons = anomaly.reason.split(";").map { it.trim() }.filter { it.isNotEmpty() }
@@ -1944,13 +1944,13 @@ fun AnomalyInvestigationDialog(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Severity Score: ${(anomaly.anomalyScore * 100).toInt()}/100",
+                                text = "Severity Score: ${anomaly.severityScore}/100",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = severityColor
                             )
                             Text(
-                                text = "Isolation Forest Decision Score: ${String.format(java.util.Locale.US, "%.3f", anomaly.anomalyScore)} (Contamination Outlier)",
+                                text = "Isolation Forest Decision Metric: ${String.format(java.util.Locale.US, "%.3f", anomaly.anomalyScore)} (Calibrated Severity: ${anomaly.severityScore}/100)",
                                 fontSize = 11.sp,
                                 color = LedgerDark.copy(alpha = 0.8f)
                             )

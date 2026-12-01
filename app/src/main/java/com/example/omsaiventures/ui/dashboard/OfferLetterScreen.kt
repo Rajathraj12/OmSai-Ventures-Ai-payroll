@@ -156,43 +156,21 @@ fun OfferLetterScreen(state: DashboardState) {
                 var showStartDatePicker by remember { mutableStateOf(false) }
 
                 if (showJoiningDatePicker) {
-                    val datePickerState = rememberDatePickerState()
-                    DatePickerDialog(
+                    AppCompactDatePickerDialog(
+                        title = "Select Date of Joining",
+                        initialDate = dateOfJoining,
                         onDismissRequest = { showJoiningDatePicker = false },
-                        confirmButton = {
-                            TextButton(onClick = {
-                                showJoiningDatePicker = false
-                                datePickerState.selectedDateMillis?.let {
-                                    dateOfJoining = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it))
-                                }
-                            }) { Text("OK") }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = { showJoiningDatePicker = false }) { Text("Cancel") }
-                        }
-                    ) {
-                        DatePicker(state = datePickerState)
-                    }
+                        onDateSelected = { dateOfJoining = it }
+                    )
                 }
 
                 if (showStartDatePicker) {
-                    val datePickerState = rememberDatePickerState()
-                    DatePickerDialog(
+                    AppCompactDatePickerDialog(
+                        title = "Select Term Start Date",
+                        initialDate = startDate,
                         onDismissRequest = { showStartDatePicker = false },
-                        confirmButton = {
-                            TextButton(onClick = {
-                                showStartDatePicker = false
-                                datePickerState.selectedDateMillis?.let {
-                                    startDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it))
-                                }
-                            }) { Text("OK") }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = { showStartDatePicker = false }) { Text("Cancel") }
-                        }
-                    ) {
-                        DatePicker(state = datePickerState)
-                    }
+                        onDateSelected = { startDate = it }
+                    )
                 }
 
                 Box(modifier = Modifier.weight(1f)) {
@@ -224,23 +202,12 @@ fun OfferLetterScreen(state: DashboardState) {
                 var showEndDatePicker by remember { mutableStateOf(false) }
 
                 if (showEndDatePicker) {
-                    val datePickerState = rememberDatePickerState()
-                    DatePickerDialog(
+                    AppCompactDatePickerDialog(
+                        title = "Select Term End Date",
+                        initialDate = endDate,
                         onDismissRequest = { showEndDatePicker = false },
-                        confirmButton = {
-                            TextButton(onClick = {
-                                showEndDatePicker = false
-                                datePickerState.selectedDateMillis?.let {
-                                    endDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it))
-                                }
-                            }) { Text("OK") }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = { showEndDatePicker = false }) { Text("Cancel") }
-                        }
-                    ) {
-                        DatePicker(state = datePickerState)
-                    }
+                        onDateSelected = { endDate = it }
+                    )
                 }
 
                 Box(modifier = Modifier.weight(1f)) {
@@ -341,3 +308,4 @@ fun OfferLetterScreen(state: DashboardState) {
         }
     }
 }
+

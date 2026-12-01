@@ -137,17 +137,23 @@ fun LoginScreen(
 
                 // ── Logo & Branding ──────────────────────────────────
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(bottom = 8.dp)) {
-                    Box(modifier = Modifier.size(90.dp)
+                    Box(modifier = Modifier.size(96.dp)
                         .background(Brush.radialGradient(colors = listOf(Color(0x25C9962E), Color.Transparent)), CircleShape))
-                    Box(modifier = Modifier.size(72.dp)
-                        .background(Brush.radialGradient(colors = listOf(Color(0xFF1C3354), Color(0xFF0F2438))), CircleShape)
-                        .border(1.dp, Brush.linearGradient(listOf(Gold.copy(alpha = 0.6f), GoldLight.copy(alpha = 0.3f))), CircleShape)
-                        .clip(CircleShape),
+                    Box(modifier = Modifier.size(76.dp)
+                        .clip(CircleShape)
+                        .background(Color.White)
+                        .border(2.dp, Brush.linearGradient(listOf(Gold, GoldLight)), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Image(painter = painterResource(id = R.drawable.logo),
-                            contentDescription = "Logo", modifier = Modifier.size(52.dp),
-                            contentScale = ContentScale.Fit)
+                        Image(
+                            painter = painterResource(id = R.drawable.logo),
+                            contentDescription = "Logo",
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(CircleShape)
+                                .padding(6.dp),
+                            contentScale = ContentScale.Fit
+                        )
                     }
                 }
 
@@ -327,18 +333,7 @@ fun LoginScreen(
                     }
                 }
 
-                Spacer(Modifier.height(28.dp))
 
-                // Footer
-                Row(horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Box(modifier = Modifier.size(6.dp).background(Gold.copy(0.5f), CircleShape))
-                    Text("  Enterprise Grade Security  ", fontSize = 11.sp, color = TextHint)
-                    Box(modifier = Modifier.size(6.dp).background(Gold.copy(0.5f), CircleShape))
-                }
-                Text("v1.0.0  \u00B7  \u00A9 2025 OmSai Ventures", fontSize = 10.sp,
-                    color = TextHint.copy(alpha = 0.5f), modifier = Modifier.padding(top = 6.dp),
-                    textAlign = TextAlign.Center)
             }
         }
     }

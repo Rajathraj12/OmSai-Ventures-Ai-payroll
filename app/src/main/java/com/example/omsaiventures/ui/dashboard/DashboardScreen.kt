@@ -37,7 +37,10 @@ import com.example.omsaiventures.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen(viewModel: DashboardViewModel) {
+fun DashboardScreen(
+    viewModel: DashboardViewModel,
+    onLogout: (() -> Unit)? = null
+) {
     val state by viewModel.state.collectAsState()
     
     // State to handle our Add/Edit Employee Modal
@@ -84,7 +87,7 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
                     }
                 },
                 actions = {
-                    IconButton(onClick = { /* Handle Logout */ }) {
+                    IconButton(onClick = { onLogout?.invoke() }) {
                         Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Logout", tint = Color.White)
                     }
                 },
@@ -432,7 +435,9 @@ fun PayslipDetail(
                     Text("${months.getOrNull(employee.payMonth) ?: "Unknown"}", color = Ink, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                     Text("${employee.payYear}", color = Ink, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text("Issued 09 Oct 2026", color = InkSoft, fontSize = 7.sp)
+                    
+                    val currentDate = remember { java.text.SimpleDateFormat("dd MMM yyyy", java.util.Locale.getDefault()).format(java.util.Date()) }
+                    Text("Issued $currentDate", color = InkSoft, fontSize = 7.sp)
                 }
             }
         }
@@ -631,17 +636,14 @@ fun LineItemWeb(label: String, amount: Double) {
             fontSize = 9.sp, 
             color = InkSoft.copy(alpha = 0.9f), 
             fontStyle = FontStyle.Italic, 
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f) // Push the amount to the edge
+            fontWeight = FontWeight.SemiBold
         )
         Text(
             text = formatCurrency(amount), 
             fontSize = 9.sp, 
             color = InkSoft.copy(alpha = 0.9f), 
             fontStyle = FontStyle.Italic, 
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.End,
-            maxLines = 1 // Ensure it stays on a single line
+            fontWeight = FontWeight.SemiBold
         )
     }
 }
